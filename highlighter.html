@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Highlighter</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extra styling to improve textarea & file upload */
+    .upload-box {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px dashed #888;
+      border-radius: 12px;
+      text-align: center;
+      background: #fafafa;
+      transition: 0.3s;
+    }
+    .upload-box:hover {
+      border-color: #4CAF50;
+      background: #f0fff4;
+    }
+    textarea {
+      width: 100%;
+      height: 180px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+      outline: none;
+      transition: border 0.3s;
+    }
+    textarea:focus {
+      border: 1px solid #4CAF50;
+      box-shadow: 0px 0px 8px rgba(76, 175, 80, 0.5);
+    }
+    #highlighted {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.05);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- SAME NAVBAR -->
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="checker.html">🔍 Checker</a>
+    <a href="highlighter.html">🖍️ Highlighter</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="about.html">ℹ️ About</a>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>🖍️ Text Highlighter</h1>
+    <p>Paste text or upload a file, and we'll highlight repeating words.</p>
+
+    <!-- File Upload Box -->
+    <div class="upload-box">
+      <label for="fileInput"><strong>📂 Upload a text file (.txt)</strong></label><br><br>
+      <input type="file" id="fileInput" accept=".txt">
+    </div>
+
+    <!-- Textarea -->
+    <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+    
+    <!-- Buttons -->
+    <button onclick="highlightText()">Highlight</button>
+    <button onclick="clearText()">Clear</button>
+
+    <!-- Result (Initially Hidden) -->
+<div id="highlighted" style="display:none;"></div>
+
+
+  <!-- Script -->
+  <script>
+    // Handle File Upload
+    document.getElementById("fileInput").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("inputText").value = e.target.result;
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    // Highlight Function
+function highlightText() {
+  let text = document.getElementById("inputText").value.trim();
+  let resultBox = document.getElementById("highlighted");
+
+  if (!text) {
+    resultBox.style.display = "block";
+    resultBox.innerHTML = "<p style='color:red;'>⚠️ Please enter or upload some text!</p>";
+    return;
+  }
+
+  let words = text.split(/\s+/);
+  let seen = {};
+  let highlighted = words.map(word => {
+    let lower = word.toLowerCase();
+    if (seen[lower]) {
+      return `<mark>${word}</mark>`;
+    } else {
+      seen[lower] = true;
+      return word;
+    }
+  }).join(" ");
+
+  resultBox.style.display = "block";  // show only when needed
+  resultBox.innerHTML = highlighted;
+}
+
+// Clear Text
+function clearText() {
+  document.getElementById("inputText").value = "";
+  let resultBox = document.getElementById("highlighted");
+  resultBox.innerHTML = "";
+  resultBox.style.display = "none";  // hide again
+  document.getElementById("fileInput").value = "";
+}
+  </script>
+</body>
+</html>

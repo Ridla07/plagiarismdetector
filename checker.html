@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plagiarism Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="checker.html">🔍 Checker</a>
+  <a href="highlighter.html">🖍️ Highlighter</a>
+  <a href="reports.html">📄 Reports</a>
+  <a href="about.html">ℹ️ About</a>
+</nav>
+
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>🔍 Plagiarism Checker</h1>
+    <p>Upload two text files and we’ll check how similar they are.</p>
+
+    <label for="file1">Select File 1:</label>
+    <input type="file" id="file1" accept=".txt">
+
+    <label for="file2">Select File 2:</label>
+    <input type="file" id="file2" accept=".txt">
+
+    <button onclick="checkPlagiarism()">Check Similarity</button>
+    <p id="result"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
